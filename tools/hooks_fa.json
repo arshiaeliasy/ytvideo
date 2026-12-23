@@ -1,0 +1,201 @@
+{
+ "version": "1.0-fa",
+ "note": "The 21 formulas from the pack's hooks.json, with the matcher patterns retargeted at Persian speech. Shapes, examples and failure modes are unchanged and live in the original English hooks.json; this file exists only so hookscore_fa.py can classify Persian hooks instead of scoring them all as Unclassified. Patterns are matched against digit-normalised, ZWNJ-stripped text.",
+ "rules": [
+  "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
+  "One idea. A hook carrying two promises keeps neither.",
+  "Specific beats big.",
+  "Show the artifact inside 20 seconds if you promised one.",
+  "Never open with who you are."
+ ],
+ "hooks": [
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "match": [
+    "\\b\\d+\\s?(%|درصد)\\b",
+    "\\b\\d+\\s?(هزار|میلیون|میلیارد)\\b",
+    "\\b\\d{3,}\\b"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "match": [
+    "(این کانال|این یوتیوبر|این پیج)",
+    "(از .* به .* رسید)",
+    "\\bدر (یک|دو|سه|\\d+) (هفته|ماه|سال)\\b"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "match": [
+    "(داری اشتباه|اشتباه می‌کنی|دارید اشتباه)",
+    "(اشتباهی که همه|اشتباهی که بیشتر)",
+    "^نکن\\b|^بی‌خیال\\b|^ولش کن"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "match": [
+    "(همه می‌گویند|همه میگن|همه فکر می‌کنند)",
+    "(اشتباه است|غلط است|درست نیست)",
+    "(هیچ‌کس نمی‌گوید|هیچکس نمیگه|هیچ‌کس به تو نگفت|هیچکس بهت نگفت)"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "match": [
+    "(نشانت می‌دهم|نشونت میدم|بهت نشان می‌دهم)",
+    "(این است|این‌جاست|اینجاست)",
+    "(روی صفحه)"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "match": [
+    "(سریع‌ترین|بهترین|بدترین|تنها|بزرگ‌ترین|قوی‌ترین)",
+    "(شماره یک|شماره‌ی یک)"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "match": [
+    "\\bدر (\\d+|چند) (ثانیه|دقیقه|ساعت)\\b",
+    "(تا آخر این ویدیو|تا پایان این ویدیو)",
+    "\\bزیر \\d+\\b"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "match": [
+    "(امتحان کردم|تست کردم|تجربه کردم|خودم انجام دادم)",
+    "\\bبرای \\d+ (روز|هفته|ماه)\\b",
+    "(که تو مجبور نباشی|تا تو راحت باشی)"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "match": [
+    "^(چرا|چطور|چگونه|چه|چی|آیا|اگر)\\b",
+    "\\?\\s*$|؟\\s*$"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "match": [
+    "(قبل).*(بعد)",
+    "(این بود).*(این است|این شده)",
+    "(قبلاً|سابقاً)"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "match": [
+    "(بررسی کردم|تحلیل کردم|کالبدشکافی)",
+    "(بیرون کشیدم|جمع کردم|انتخاب کردم)",
+    "\\b(\\d+) (مورد|نمونه|ویدیو) را\\b"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "match": [
+    "(به‌علاوه|به علاوه|\\+)",
+    "(ترکیب کن|با هم ترکیب)",
+    "(با هم)"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "match": [
+    "^نکن\\b|^این کار را نکن|^انجام نده",
+    "(قبل از اینکه|پیش از اینکه)",
+    "^بایست\\b|^متوقف|^صبر کن"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "match": [
+    "^\\d+ (چیز|مورد|راز|نکته|دلیل)",
+    "^\\d+ تا\\b",
+    "(این‌ها \\d+|اینا \\d+)"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "match": [
+    "(این است که|این صفحه|این آمار)",
+    "(اسکرین‌شات|تصویر صفحه)",
+    "(مدرک|سند)"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "match": [
+    "(هیچ‌کس نمی‌داند|هیچکس نمیدونه|بیشتر مردم نمی‌دانند)",
+    "(پنهان|مخفی)",
+    "(زیر خاک|خاک‌خورده)"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "match": [
+    "(بدون اینکه|بی‌آنکه|بدون)",
+    "(هیچ‌وقت|هرگز|هیچوقت)",
+    "(در یک|تنها با یک)",
+    "(صفر)"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "match": [
+    "(در مقابل|در برابر|\\bvs\\b)",
+    "(کدام (یکی )?(بهتر|برنده))",
+    "(همان .* (دو|سه) روش)"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "match": [
+    "(هر ویدیو .* شروع می‌شود|همه‌ی ویدیوها .* شروع)",
+    "(همه‌اش از اینجا|از اینجا شروع شد)",
+    "(دلیل واقعی)"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "match": [
+    "(این هفته|این ماه|این سال|هفته‌ی بعد|ماه بعد)",
+    "(عوض می‌شود|تغییر می‌کند|در حال تغییر)",
+    "(دیگر .* نیست|از این به بعد)"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "match": [
+    "^اگر تو\\b|^اگر شما\\b",
+    "(برای کسانی که|برای هر کسی که)",
+    "(مخصوصاً تو|دقیقاً تو)"
+   ]
+  }
+ ]
+}

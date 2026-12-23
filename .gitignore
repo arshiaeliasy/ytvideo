@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+libs/
+lib2/
+pylibs/
+bin/
+build/
+build_*/
+preview/
+assets/
+*.mp4
+*.mp3
+*.wav
+*.onnx
